@@ -1,0 +1,325 @@
+/* LIGHT MODE (Default Theme) */
+:root {
+    --primary-color: #1a237e; /* Deep Blue (Headers/Accent) */
+    --secondary-color: #ffb300; /* Yellow/Gold (Highlight/Value) */
+    --background-color: #f4f4f9; /* Light Gray Background */
+    --card-bg-color: #ffffff; /* White Card Background */
+    --text-color: #333333; /* Dark Text */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* DARK MODE (Purple/Black Theme) */
+.dark-theme {
+    --primary-color: #A020F0; /* Medium Purple (Main Accent) */
+    --secondary-color: #FFC0CB; /* Pink (Highlight/Value) */
+    --background-color: #121212; /* Deep Black Background */
+    --card-bg-color: #1E1E1E; /* Off-Black/Dark Gray Card */
+    --text-color: #E0E0E0; /* Light Gray Text */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Header Styling */
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary-color);
+    position: relative;
+}
+
+.app-header h1 {
+    color: var(--primary-color);
+    font-size: 2.2em;
+    margin-bottom: 5px;
+}
+
+/* Theme Toggle Button Styling */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--primary-color);
+    color: var(--card-bg-color); 
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    box-shadow: var(--shadow);
+    transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+}
+.theme-toggle:hover {
+    opacity: 0.8;
+}
+
+/* Controls (Filter) Styling */
+.controls-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#teamFilter {
+    padding: 10px 15px;
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid var(--primary-color);
+    border-radius: 25px;
+    font-size: 1em;
+    outline: none;
+    color: var(--text-color);
+    background-color: var(--card-bg-color);
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+#teamFilter:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 5px var(--secondary-color);
+}
+
+/* Grid Layout for Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Team Card Styling */
+.team-card {
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 25px;
+    cursor: pointer; 
+    transition: transform 0.3s ease-out, box-shadow 0.3s, background-color 0.3s;
+    border-top: 5px solid; 
+}
+
+/* HOVER EFFECT */
+.team-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 5px var(--primary-color); 
+}
+.dark-theme .team-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 5px var(--secondary-color);
+}
+
+.team-name {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--text-color);
+    opacity: 0.9;
+    padding-bottom: 10px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--text-color);
+    opacity: 0.7;
+    font-size: 1em;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-value {
+    font-weight: bold;
+    color: var(--secondary-color); 
+}
+
+
+/* -------------------------------------- */
+/* MODAL (POPUP) STYLES */
+/* -------------------------------------- */
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); 
+}
+
+.modal-content {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%; 
+    max-width: 700px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+}
+
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+.close-button {
+    color: var(--primary-color);
+    float: right;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+    opacity: 0.8;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--secondary-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modal-team-name {
+    color: var(--primary-color);
+    font-size: 2.2em;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-left: 5px solid var(--secondary-color);
+    /* Subtle background adjustment for dark theme contrast */
+    background-color: color-mix(in srgb, var(--background-color) 80%, var(--card-bg-color));
+    border-radius: 5px;
+}
+
+.detail-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-size: 1.4em;
+}
+
+.detail-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.detail-list li {
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--text-color);
+    opacity: 0.9;
+}
+.detail-list li:last-child {
+    border-bottom: none;
+}
+
+/* -------------------------------------- */
+/* LOGIN PAGE SPECIFIC STYLES */
+/* -------------------------------------- */
+
+.login-container {
+    background-color: var(--card-bg-color);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    max-width: 400px;
+    margin: 10vh auto 0;
+    text-align: center;
+}
+
+.login-container h1 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, var(--primary-color) 50%, var(--card-bg-color));
+    border-radius: 6px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 5px var(--primary-color);
+}
+
+.login-button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: var(--card-bg-color);
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.login-button:hover {
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    .theme-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        font-size: 1em;
+    }
+    .app-header h1 {
+        font-size: 1.8em;
+    }
+}
